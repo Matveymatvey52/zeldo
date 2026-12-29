@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E1D36">
+<title>ZELFIR · вопросы 29.12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<!-- Вопросник № 7 (29.12.2026): только новое, чего не было в № 1–6 (153 вопроса). № 6 лежит на сервере ZELFIR (/voprosy).
+     Устроен как № 2–5: один вопрос на экране, варианты и рекомендация, ответы хранятся на телефоне, в конце «Отправить» в Телеграм. -->
+<style>
+/* Лента вопросов: тёмная шапка с прогрессом, один вопрос на экране, кнопки внизу — как вопросники № 1 и № 2 */
+:root { --bg: #EEF2F8; --card: #FFFFFF; --ink: #0E1D36; --muted: #5B6B84; --line: #DCE3EE; --soft: #E8F0FE; --act: #0B6CF2; --act-ink: #FFFFFF; --rec: #17733F; --rec-soft: #E7F5EC; --hdr: #0E1D36; --hdr-ink: #FFFFFF; --hdr-muted: #C7D2E4;
+  --f-body: "Onest", "Segoe UI", system-ui, -apple-system, sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0B1424; --card: #13203A; --ink: #EEF3FB; --muted: #9AA9C0; --line: #24345A; --soft: #172B4D; --act: #3D8EF8; --act-ink: #FFFFFF; --rec: #5BD08A; --rec-soft: #12301F; --hdr: #070D18; --hdr-ink: #FFFFFF; --hdr-muted: #9AA9C0; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0B1424; --card: #13203A; --ink: #EEF3FB; --muted: #9AA9C0; --line: #24345A; --soft: #172B4D; --act: #3D8EF8; --act-ink: #FFFFFF; --rec: #5BD08A; --rec-soft: #12301F; --hdr: #070D18; --hdr-ink: #FFFFFF; --hdr-muted: #9AA9C0; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--hdr); }
+button, textarea { font: inherit; color: inherit; }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--hdr); color: var(--hdr-ink); padding-block: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top .in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.logo { font-weight: 800; letter-spacing: 0.04em; font-size: 20px; }
+.prog { flex: 1; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+.prog i { display: block; height: 100%; background: #3D8EF8; border-radius: 3px; transition: width 0.25s ease; }
+.cnt { font-size: 14px; color: var(--hdr-muted); font-variant-numeric: tabular-nums; min-width: 52px; text-align: right; }
+main { max-width: 640px; margin: 0 auto; padding-block: 20px calc(120px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.blk { font-size: 14px; font-weight: 600; color: var(--act); text-transform: uppercase; letter-spacing: 0.06em; margin: 4px 0 8px; }
+h1 { font-size: 26px; line-height: 32px; margin: 0 0 10px; font-weight: 700; text-wrap: balance; }
+.ctx { color: var(--muted); font-size: 16px; line-height: 24px; margin: 0 0 18px; }
+.rec { background: var(--rec-soft); border-radius: 16px; padding: 14px 16px; margin: 0 0 18px; font-size: 15px; line-height: 22px; }
+.rec b { color: var(--rec); }
+.opts { display: grid; gap: 10px; }
+.opt { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card); cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.opt .n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--act); font-weight: 700; font-size: 15px; }
+.opt .t { display: grid; gap: 4px; font-size: 17px; line-height: 23px; min-width: 0; }
+.opt .s { color: var(--muted); font-size: 14px; line-height: 20px; }
+.opt .badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--rec-soft); color: var(--rec); font-size: 12px; font-weight: 600; vertical-align: 2px; }
+.opt.on { border-color: var(--act); background: var(--soft); }
+.opt.on .n { background: var(--act); color: var(--act-ink); }
+.opt:focus-visible, .btn:focus-visible, textarea:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
+@media (hover: hover) { .opt:hover { border-color: var(--act); } }
+label.cm { display: block; margin-top: 16px; font-size: 15px; color: var(--muted); }
+textarea { width: 100%; min-height: 84px; margin-top: 6px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); font-size: 16px; line-height: 22px; resize: vertical; }
+textarea:focus { outline: none; border-color: var(--act); }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); box-shadow: 0 -1px 0 var(--line); padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar .in { max-width: 640px; margin: 0 auto; display: flex; gap: 10px; }
+.btn { flex: 1; min-height: 52px; border-radius: 14px; border: 0; background: var(--act); color: var(--act-ink); font-size: 17px; font-weight: 600; cursor: pointer; }
+.btn.soft { flex: 0 0 auto; padding: 0 18px; background: var(--soft); color: var(--act); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.hello p, .end p { font-size: 17px; line-height: 26px; }
+.hello ol { padding-left: 22px; font-size: 16px; line-height: 26px; color: var(--muted); }
+.groups { display: grid; gap: 8px; margin: 14px 0; }
+.groups div { background: var(--card); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+.groups b { font-variant-numeric: tabular-nums; color: var(--act); }
+.sum { display: grid; gap: 10px; margin: 16px 0; }
+.sum div { background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 21px; }
+.sum b { display: block; margin-bottom: 4px; }
+.sum .m { color: var(--muted); }
+.sum button { all: unset; color: var(--act); font-size: 14px; cursor: pointer; margin-top: 6px; display: inline-block; }
+.ok { color: var(--rec); font-weight: 600; }
+.tpls { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -16px 18px; padding: 2px 16px 8px; -webkit-overflow-scrolling: touch; }
+.tpls button { flex: none; width: 150px; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; scroll-snap-align: center; font-size: 14px; line-height: 20px; font-weight: 600; }
+.tpls img { display: block; width: 150px; height: auto; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid var(--line); margin-bottom: 6px; }
+@media (min-width: 700px) { .tpls { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; } .tpls button { width: calc(25% - 7.5px); } .tpls img { width: 100%; } }
+.tpls button:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; border-radius: 14px; }
+.zoom { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; background: rgba(7, 13, 24, 0.92); color: #FFFFFF; }
+.zoom::backdrop { background: rgba(7, 13, 24, 0.6); }
+.zoom .z { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); justify-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(14px + env(safe-area-inset-bottom, 0px)); }
+.zoom .h { width: 100%; max-width: 640px; display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; }
+.zoom .h span { flex: 1; }
+.zoom .h button { min-width: 44px; height: 44px; border-radius: 12px; border: 0; background: rgba(255, 255, 255, 0.14); color: #FFFFFF; font-size: 16px; font-weight: 600; padding: 0 12px; cursor: pointer; }
+.zoom img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 16px; }
+.saved { font-size: 14px; color: var(--muted); margin-top: 14px; min-height: 20px; }
+@media (prefers-reduced-motion: reduce) { .prog i, .opt { transition: none; } }
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><span class="logo">ZELFIR</span><span class="prog" aria-hidden="true"><i id="pg" style="width:0"></i></span><span class="cnt" id="cnt"></span></div></div>
+<main id="app"></main>
+<div class="bar"><div class="in" id="bar"></div></div>
+<script>
+/* вопросы: блок, вопрос, пояснение, варианты [текст, подпись], номер рекомендованного (с 1, 0 — без рекомендации), почему, 'img' — показать семь шаблонов */
+const Q = [
+  ["ZELFIR", "Залог при аренде: какой документ разрешаем?", "Вы просили залог деньгами или документом: паспортом или правами. Паспорт в залог брать нельзя, это статья 19.17 КоАП. Сейчас исполнитель выбирает деньги или «документ, о котором договоритесь (не паспорт)». Документ лежит у исполнителя до возврата вещи, ZELFIR его не видит и не хранит.", [["Деньги или любой документ, кроме паспорта", "Как сейчас"], ["Добавить права отдельным пунктом", "На время аренды человек останется без прав"], ["Только деньги", "Документы в залог не берём"]], 1, "Запрет на паспорт соблюдён, а выбор у людей остаётся. Формулировку перед запуском покажем юристу."],
+  ["ZELFIR", "Кто вычитывает тексты услуг?", "По вашему замечанию описание, «Что входит», «Что нужно от вас» и вопросы теперь свои у каждой из 809 услуг. Исполнитель получает их как заготовку и правит под себя. Тексты написала нейросеть, человек их подряд ещё не читал.", [["Вы читаете красоту и клининг, остальное правим по ходу", "С этих разделов стартуем, пришлём таблицей"], ["Вы читаете все 809", "Пришлём таблицей по разделам"], ["Никто, правим по замечаниям исполнителей", ""]], 1, "Первые исполнители увидят проверенные тексты, а запуск не ждёт, пока прочитают остальное."],
+  ["ZELFIR", "Подходят ли пределы количества?", "Вы показали в видео, что можно выбрать больше, чем бывает. Теперь в одном заказе не больше: 4 колёс, 20 ногтей, 12 часов, 48 занятий, 90 суток аренды. Дополнений одного вида обычно до 10, исполнитель может поставить своё число.", [["Подходят", "Как сейчас"], ["Поправить", "Напишите, что и сколько"]], 1, "Часы и занятия взяты из вашего справочника, остальное поставили по смыслу."],
+  ["ZELFIR", "Какие события 5 декабря считать срочными?", "Поверх экрана всплывает только то, где горит срок или стоят деньги. Про новые события в вашей таблице стоит «открыто». Сейчас всплывают: готов образец, названа цена ремонта, пора платить следующий этап, пора передать или забрать вещь. «По факту вышло меньше» отдельно не всплывает, сумма видна при приёмке.", [["Оставить как сейчас", ""], ["Добавить «по факту вышло меньше»", ""], ["Убрать часть", "Напишите, что не должно всплывать"]], 1, "Всплывает только то, где человеку нужно что-то сделать. Разница по факту возвращается сама."],
+
+  ["Единый аккаунт", "Вход через банк: какие банки подключаем?", "В вашем ТЗ от 09.12 вход по телефону главный, Яндекс, VK и банк дополнительные. Какие именно банки, отмечено «утвердить».", [["Сначала один Т-Банк", "Остальные добавим позже без переделки"], ["Т-Банк и Сбер сразу", "Два подключения сразу"], ["На старте только телефон", "Банк подключим потом"]], 1, "Варианты оплаты вы прислали тоже от Т-Банка. Второй банк по ТЗ добавляется тем же способом."],
+  ["Единый аккаунт", "Кто заключает договор на коды входа по SMS?", "Вход по телефону не заработает без сервиса, который отправляет коды по SMS или звонком. Договор нужен на компанию, каждое сообщение платное.", [["Мы подберём два-три сервиса с ценами, вы подпишете", ""], ["У компании уже есть такой сервис", "Напишите название"], ["Пока входим по почте", "Единый аккаунт тогда ждёт"]], 1, "Без кодов на телефон единый аккаунт нельзя открыть настоящим людям."],
+  ["Единый аккаунт", "Сменили телефон: на сколько закрываем вывод?", "В ТЗ решено: после смены телефона, почты или реквизитов вывод баллов и выплаты закрываются на время. Срок указан от 24 до 72 часов, точного нет.", [["72 часа", "В ТЗ стоит как временное значение"], ["48 часов", ""], ["24 часа", ""]], 1, "Если аккаунт украли, у хозяина есть три дня, чтобы заметить и написать в поддержку. Телефон меняют редко, неудобство небольшое."],
+  ["Единый аккаунт", "Старого номера нет: как возвращаем доступ?", "В ТЗ это делает поддержка с проверкой личности, но не сказано, как проверять и кому это разрешено. Паспорта вы решили не запрашивать.", [["Через вход банка. Если банк не привязан, решаете вы или Матвей", "Каждый случай записывается в журнал"], ["Только через вход банка", "Кто банк не привязал, доступ не вернёт"], ["Любой сотрудник поддержки по вопросам о заказах", "Быстрее, но легче обмануть"]], 1, "Через такую заявку проще всего украсть аккаунт с деньгами, поэтому доступ возвращают только два человека."],
+  ["Баллы", "Какому исполнителю возвращаются сгоревшие баллы?", "В ТЗ решено, что через 12 месяцев без активности сгорает весь остаток и возвращается исполнителю. Какому и как, отмечено «утвердить»: в остатке могут быть баллы от разных исполнителей.", [["Каждому своё: тому, из чьего заказа баллы начислены, в день сгорания", "Так ZELFIR считает сейчас"], ["Каждому своё, но одной суммой раз в месяц", "Меньше мелких выплат"], ["Другое", "Напишите в комментарии"]], 1, "Исполнитель получает обратно ровно то, что отдал из своей цены, и видит, за какой заказ."],
+  ["Баллы", "Кто решает, сколько баллов начислить за заказ?", "Сейчас в ZELFIR исполнитель сам ставит партнёрам от 5 до 40 % цены, на 3–5 уровней. В ТЗ сумму считает кошелёк по одной таблице правил. Вместе это не работает.", [["Процент ставит исполнитель, ZELFIR считает, кошелёк следит за потолком", "ТЗ в этом месте поправим"], ["Единая таблица процентов для всех", "У исполнителей пропадёт настройка наград"]], 1, "Исполнитель платит баллы из своей цены, поэтому решать ему. Потолок не даст ошибке в сервисе начислить лишнее."],
+  ["Баллы", "Даём ли баллы за регистрацию?", "В ТЗ размер начисления за регистрацию и приглашение отмечен «утвердить». Сейчас баллы приходят только с принятых заказов.", [["Не даём", "Как сейчас"], ["Даём приветственные", "Напишите сколько и из каких денег"]], 1, "За баллами с заказа стоят деньги исполнителя, за баллами за регистрацию платит компания. Их первыми начнут накручивать."],
+  ["Баллы", "Что делаем с баллами, которые есть в ZELFIR сейчас?", "По ТЗ при переезде на общий кошелёк баллы переносятся со сверкой. Но настоящих оплат ещё не было, все нынешние баллы тестовые.", [["Начинаем с нуля", ""], ["Переносим всё, что есть", "Компания будет должна за них настоящие рубли"]], 1, "Иначе тестовые баллы можно будет потратить на настоящие заказы."],
+
+  ["Оплата", "Т-Банк: какой способ оплаты подключаем?", "26 декабря вы прислали три варианта и попросили выбрать самый простой и без рисков, с учётом баллов. Баллы в любом варианте списываем у себя до оплаты, в банк уходит остаток в рублях.", [["Платёжная форма банка", "Первая ссылка. Карту вводят на стороне банка, там же СБП"], ["Форма банка и кнопки быстрой оплаты", "Первая и вторая ссылки. Кнопки можно добавить позже"], ["Своя форма на сайте", "Третья ссылка. Данные карт идут через нас, нужна проверка по стандарту PCI DSS"]], 1, "Номера карт к нам не попадают, меньше всего работы и ответственности. Кнопки быстрой оплаты добавим, когда пойдут заказы."],
+  ["Оплата", "Четыре вопроса банку: зададите на переговорах?", "1) Можно ли через защищённый счёт продавать готовые файлы и курсы, а не только услуги? 2) Хватит ли одного договора на ZELFIR и визитку? 3) Подтверждает ли вход через банк личность человека и на каких условиях? 4) Как переводить баллы в рубли самозанятым, ИП и ООО?", [["Задам и пришлю ответы", ""], ["Пришлю контакт менеджера, напишите ему сами", ""], ["Ответы уже есть", "Напишите в комментарии"]], 1, "От ответов зависит, как устроить кошелёк и вывод. Переделывать после договора дороже."],
+
+  ["Цифровые товары", "Где продаём готовые файлы и курсы?", "Вы просили добавить цифровые услуги и товары. Онлайн-услуги уже есть, их 222. Нет товара, который сделали один раз и продают многим: шаблона, инструкции, курса. В ТЗ на кошелёк его тоже нет.", [["В ZELFIR, отдельным видом карточки", "Делаем после единого аккаунта"], ["В отдельном сервисе", "Дольше, но не смешивается с услугами"], ["Пока не делаем", ""]], 1, "Покупатели и оплата в ZELFIR уже есть. Свой вид карточки не даст перепутать товар с услугой: выдача сразу, без записи и согласования."],
+  ["Цифровые товары", "С чего начинаем продавать?", "Файл человек скачивает. Доступ открывается к курсу или закрытым материалам. Сейчас сайт принимает файлы до 10 МБ, архивы и видео не принимает.", [["И файлы, и доступы", "Нужно хранилище побольше"], ["Только файлы", "Проще и быстрее"], ["Только доступы к курсам", ""]], 2, "Файлы проверят саму покупку и возврат, доступы к курсам добавим следом."],
+  ["Цифровые товары", "Кто может продавать цифровой товар?", "Самозанятым перепродавать чужое запрещено законом. ИП и компании могут, если есть права на товар.", [["Только автор или тот, у кого есть права", "Продавец подтверждает это при публикации"], ["Только авторы", "Строже, без перепродажи"], ["Любой исполнитель", "Чужие курсы появятся сразу"]], 1, "Так у нас меньше споров с авторами и меньше риска для компании."],
+  ["Цифровые товары", "Когда возвращаем деньги за цифровой товар?", "Файл нельзя «вернуть»: он остаётся у покупателя. Закон это до конца не описал, условие проверит юрист.", [["До скачивания полностью, потом только за нерабочий или не тот товар", "На жалобу 7 дней, до этого деньги заморожены"], ["После оплаты не возвращаем", "Выше риск жалоб"], ["Возвращаем в течение 7 дней без причины", "Файл останется у покупателя бесплатно"]], 1, "Покупатель защищён от брака, автор защищён от тех, кто скачал и попросил деньги назад."],
+
+  ["Визитка", "Какие из семи шаблонов оставляем?", "Шаблон решает, что гость видит первым, цвет выбирается отдельно. Первый стоит сейчас, остальные на сайт не ставили: ждут вашего согласия. Нажмите на картинку, чтобы увеличить.", [["Все семь", ""], ["Не все", "Напишите номера, которые оставить"], ["Сначала поправить", "Напишите номер и что изменить"]], 1, "У каждого своя задача: показать работы, цены, опыт, компанию, товары или кого человек ищет.", "img"],
+  ["Визитка", "Шаблоны бесплатны для всех?", "Сейчас в бесплатной визитке два цвета из шести, ещё четыре входят в «Профи».", [["Все семь бесплатно, четыре цвета остаются в «Профи»", ""], ["Два шаблона бесплатно, остальные в «Профи»", "Напишите, какие два"], ["Все, кроме «Портрета», в «Профи»", ""]], 1, "Чем лучше выглядит бесплатная визитка, тем охотнее её отправляют. Платят потом за цвета, аналитику и свой адрес."],
+  ["Визитка", "Нужна ли кнопка «Откликнуться» под «Ищу»?", "В шаблоне «Знакомства» крупно написано, кого человек ищет. Под каждой строкой стоит «Откликнуться», отклик приходит владельцу в сообщения.", [["Да, нужна", ""], ["Нет, хватит «Написать»", ""]], 1, "Гость отвечает на конкретную просьбу, и владелец сразу видит, на какую."],
+  ["Визитка", "Нужны ли ещё два снимка из письма 5 декабря?", "До нас не дошли «Человек без визитки» и «где познакомились». Обмен с местом знакомства и приглашение человеку без визитки уже сделаны по встрече 9 декабря.", [["Не нужны, сделано верно", ""], ["Пришлю, там другое", ""]], 0, ""],
+
+  ["Лендинг", "Меняем слова о награде за приглашённого исполнителя?", "На лендинге написано «10 % от комиссии площадки», в ZELFIR «1 % от цены его заказов». Пока комиссия 10 %, это одни и те же деньги, а при комиссии 7 и 5 % суммы разойдутся. Лендинг вы просили не менять, поэтому спрашиваем.", [["Пишем на лендинге «1 % от цены его заказов»", "Как в ZELFIR"], ["Оставляем «10 % от комиссии»", "Тогда так же поменяем в ZELFIR"]], 1, "«1 % от цены» понятно без объяснений: с заказа на 10 000 ₽ это 100 баллов."],
+  ["Лендинг", "Что открывается по главному адресу компании?", "Когда появится свой адрес сайта, на него можно поставить сам ZELFIR или лендинг. Второй останется рядом, по отдельной ссылке.", [["Сразу ZELFIR", "Лендинг для рекламы и приглашений"], ["Лендинг", "В ZELFIR по кнопке"]], 1, "Кто набрал адрес, пришёл за услугой и сразу видит каталог. Рассказ о сервисе нужен тем, кто пришёл по рекламе."],
+
+  ["Порядок работ", "Что делаем следующим?", "Карточки по 14 типам, формы, адреса и каталог готовы и выложены. От единого аккаунта зависят вкладка «Услуги» в визитке, общий баланс и цифровые товары. Его код можно начать на тестовом сервере, но без настоящих людей: их данные должны храниться в России.", [["Единый аккаунт и кошелёк на тестовом сервере", "Настоящих людей пускаем после переезда"], ["Сначала оплата Т-Банка", "Нужен договор"], ["Сначала шаблоны визитки и ваши замечания", "Аккаунт потом"]], 1, "Это самая долгая часть, и она держит остальные. Пока идут договоры, код будет готов."],
+];
+const KEY = 'zeldo-voprosy-7';
+let st; try { st = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { st = null; }
+if (!st) st = { i: -1, a: {} };
+const savedText = () => '';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* без памяти — ответы держатся до закрытия */ } };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const $ = id => document.getElementById(id);
+function head() { const n = Q.length; const i = Math.max(0, Math.min(st.i, n));
+  $('pg').style.width = `${st.i < 0 ? 0 : Math.round(i / n * 100)}%`; $('cnt').textContent = st.i < 0 ? '' : st.i >= n ? 'готово' : `${st.i + 1} из ${n}`; }
+function answerText(k) { const q = Q[k], a = st.a[k] || {}; const pick = a.o ? `${a.o}. ${q[3][a.o - 1][0]}` : 'свой вариант'; return `${pick}${a.c ? ` — ${a.c}` : ''}`; }
+function show() {
+  head(); window.scrollTo(0, 0);
+  if (st.i < 0) {
+    const g = {}; Q.forEach(q => { g[q[0]] = (g[q[0]] || 0) + 1; });
+    $('app').innerHTML = `<section class="hello"><div class="blk">Вопросник № 7 · 29 декабря</div><h1>${Q.length} новых вопросов</h1>
+      <p>Большое задание от 26–28 декабря по ZELFIR сделано и выложено. Здесь то, что без вас не решить: единый аккаунт и баллы, оплата, цифровые товары, шаблоны визитки. Того, о чём уже спрашивали в вопросниках № 1–6, тут нет.</p>
+      <div class="groups">${Object.entries(g).map(([k, n]) => `<div><span>${esc(k)}</span><b>${n}</b></div>`).join('')}</div>
+      <ol><li>На экране один вопрос, варианты ответа и рекомендация с объяснением.</li><li>Выберите вариант или напишите свой. Комментарий по желанию.</li><li>В конце нажмите «Отправить» и выберите в Телеграме чат с Матвеем.</li></ol>
+      <p class="ctx">Можно прерваться: ответы запоминаются на этом устройстве. Займёт около ${Math.ceil(Q.length / 3)} минут.</p></section>`;
+    $('bar').innerHTML = `<button class="btn" id="go">${Object.keys(st.a).length ? 'Продолжить' : 'Начать'}</button>`;
+    $('go').onclick = () => { const f = Q.findIndex((q, k) => !st.a[k]); st.i = f < 0 ? Q.length : f; save(); show(); };
+    return;
+  }
+  if (st.i >= Q.length) return end();
+  const k = st.i, q = Q[k], a = st.a[k] || {};
+  $('app').innerHTML = `<div class="blk">${esc(q[0])}</div><h1>${esc(q[1])}</h1><p class="ctx">${esc(q[2])}</p>${q[6] ? tpls() : ''}
+    ${q[4] ? `<div class="rec"><b>Рекомендуем ${q[4]}.</b> ${esc(q[5])}</div>` : ''}
+    <div class="opts" role="radiogroup" aria-label="Варианты ответа">${q[3].map((o, j) => `<button class="opt ${a.o === j + 1 ? 'on' : ''}" role="radio" aria-checked="${a.o === j + 1}" data-o="${j + 1}"><span class="n">${j + 1}</span><span class="t"><span>${esc(o[0])}${j + 1 === q[4] ? '<span class="badge">рекомендуем</span>' : ''}</span>${o[1] ? `<span class="s">${esc(o[1])}</span>` : ''}</span></button>`).join('')}</div>
+    <label class="cm" for="cm">Свой вариант или комментарий</label><textarea id="cm" placeholder="Например: да, но с оговоркой…">${esc(a.c || '')}</textarea>
+    <div class="saved" id="saved">${savedText()}</div>`;
+  document.querySelectorAll('.tpls button').forEach(b => b.onclick = () => zoom(+b.dataset.z));
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => { st.a[k] = Object.assign({}, st.a[k], { o: +b.dataset.o }); save();
+    document.querySelectorAll('.opt').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); $('nx').disabled = false; });
+  $('cm').oninput = e => { st.a[k] = Object.assign({}, st.a[k], { c: e.target.value.trim() }); if (!st.a[k].o && !st.a[k].c) delete st.a[k]; save(); $('nx').disabled = !st.a[k]; };
+  $('bar').innerHTML = `<button class="btn soft" id="bk">Назад</button><button class="btn" id="nx" ${st.a[k] ? '' : 'disabled'}>${st.e ? 'Сохранить' : k === Q.length - 1 ? 'Готово' : 'Дальше'}</button>`;
+  $('bk').onclick = () => { if (st.e) { st.e = 0; st.i = Q.length; } else st.i--; save(); show(); };
+  $('nx').onclick = () => { if (st.e) { st.e = 0; st.i = Q.length; } else st.i++; save(); show(); };
+}
+/* сообщение в Телеграме — до 4096 знаков: вопрос сокращаем; не влезло — только номера ответов и комментарии (полный текст Матвей восстановит по номерам) */
+const TPL = ['Портрет', 'Работы', 'Услуги', 'Эксперт', 'Компания', 'Магазин', 'Знакомства'];
+const tpls = () => `<div class="tpls">${TPL.map((t, i) => `<button type="button" data-z="${i}"><img src="img/shablony-7/${i + 1}.jpg" width="390" height="780" alt="Шаблон «${t}» на телефоне">${i + 1}. ${t}</button>`).join('')}</div>`;
+function zoom(i) {
+  let d = $('zm'); if (!d) { d = document.createElement('dialog'); d.id = 'zm'; d.className = 'zoom'; d.setAttribute('aria-label', 'Шаблон визитки крупно'); document.body.append(d); d.onclick = e => { if (e.target.closest('button') || e.target.tagName === 'IMG') return; d.close(); }; }
+  const n = (i + TPL.length) % TPL.length;
+  d.innerHTML = `<div class="z"><div class="h"><span>${n + 1}. ${TPL[n]}</span><button type="button" id="zp" aria-label="Предыдущий шаблон">‹</button><button type="button" id="zn" aria-label="Следующий шаблон">›</button><button type="button" id="zx">Закрыть</button></div><img src="img/shablony-7/${n + 1}.jpg" alt="Шаблон «${TPL[n]}» на телефоне"></div>`;
+  $('zp').onclick = () => zoom(n - 1); $('zn').onclick = () => zoom(n + 1); $('zx').onclick = () => d.close(); if (!d.open) d.showModal();
+}
+function report(full) {
+  const h = `Ответы Максима, вопросник № 7 по ZELFIR (${new Date().toLocaleDateString('ru-RU')})\n\n`;
+  const cut = s => s.length > 48 ? s.slice(0, 46).replace(/\s+\S*$/, '') + '…' : s;
+  const a = h + Q.map((q, k) => `${k + 1}. ${full ? q[1] : cut(q[1])}\n→ ${st.a[k] ? answerText(k) : 'без ответа'}`).join(full ? '\n\n' : '\n');
+  if (full || a.length <= 3900) return a;
+  return h + Q.map((q, k) => { const x = st.a[k] || {}; return `${k + 1} → ${x.o || '—'}${x.c ? ` («${x.c}»)` : ''}`; }).join('\n');
+}
+function end() {
+  const missed = Q.filter((q, k) => !st.a[k]).length;
+  $('app').innerHTML = `<section class="end"><div class="blk">Готово</div><h1>Спасибо! Осталось отправить ответы Матвею</h1>
+    <p>Нажмите «Отправить» внизу и выберите Телеграм: чат с Матвеем. Или «Скопировать» и вставьте в чат сами.</p>
+    <p>${missed ? `Без ответа: ${missed}. Можно вернуться к ним или отправить так.` : 'Ответы есть на все вопросы.'}</p>
+    <div class="sum">${Q.map((q, k) => `<div><b>${k + 1}. ${esc(q[1])}</b><span class="${st.a[k] ? '' : 'm'}">${st.a[k] ? esc(answerText(k)) : 'без ответа'}</span><br><button data-k="${k}">Изменить</button></div>`).join('')}</div>
+    <p class="ctx" id="msg"></p><div class="saved" id="saved">${savedText()}</div></section>`;
+  document.querySelectorAll('.sum button').forEach(b => b.onclick = () => { st.i = +b.dataset.k; st.e = 1; save(); show(); });
+  $('bar').innerHTML = `<button class="btn soft" id="cp">Скопировать</button><button class="btn" id="tg">Отправить</button>`;
+  $('tg').onclick = async () => {
+    if (navigator.share) {
+      try { await navigator.share({ text: report() }); $('msg').innerHTML = '<span class="ok">Готово.</span> Если выбрали Матвея и нажали «Отправить», ответы у него.'; return; }
+      catch (e) { if (e && e.name === 'AbortError') { $('msg').textContent = 'Отправка отменена. Нажмите ещё раз и выберите Телеграм → чат с Матвеем.'; return; } }
+    }
+    const t = report(); const a = document.createElement('a'); a.href = `https://t.me/share/url?url=${encodeURIComponent(location.origin + location.pathname)}&text=${encodeURIComponent('\n' + t)}`; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+    $('msg').textContent = 'Выберите в Телеграме чат с Матвеем и отправьте. Если Телеграм не открылся, нажмите «Скопировать».'; };
+  $('cp').onclick = async () => { try { await navigator.clipboard.writeText(report(true)); $('msg').innerHTML = '<span class="ok">Скопировано.</span> Вставьте в чат с Матвеем.'; }
+    catch (e) { $('msg').innerHTML = 'Не получилось скопировать автоматически. Выделите текст ниже и скопируйте.'; const pre = document.createElement('textarea'); pre.value = report(true); pre.rows = 10; $('msg').after(pre); pre.select(); } };
+}
+show();
+</script>
+
+</body>
+</html>
